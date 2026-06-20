@@ -8,7 +8,7 @@
  *     (accumulated via Task 2's tracking/event route) — e.g. listening's
  *     audioProgressPercent, vocab's practiceCount, speaking's
  *     recordedSeconds/speechAttemptCount.
- *   - the evaluation-side score, computed by evaluation.ts from the
+ *   - the evaluation-side score, computed by grade-with-claude.ts from the
  *     evaluate request's `input`.
  *
  * v1 rules (section 7.4), exactly:

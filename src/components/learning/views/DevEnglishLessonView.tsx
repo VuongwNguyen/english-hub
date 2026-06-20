@@ -6,8 +6,8 @@ import { TranslatableContent } from '../TranslatableContent'
 import { useDebouncedTextTracking } from '../useDebouncedTextTracking'
 
 // Same soft minimum/threshold reasoning as WritingLessonView — dev_english
-// shares the same rule-based evaluator (evaluateWrittenText) and completion
-// rule (score >= 60), see src/server/learning/evaluation.ts.
+// shares the same AI grader and completion rule (score >= 60), see
+// src/server/grading/grade-with-claude.ts.
 const MIN_WORDS_TO_EVALUATE = 5
 
 function countWords(text: string): number {

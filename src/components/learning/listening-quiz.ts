@@ -16,10 +16,9 @@
  *
  * Because we (the client) construct both the question and the correct
  * option, we also know the right answer up front. That lets the view send
- * `expectedAnswers` along with the evaluate request, so the server's
- * generic `scoreQuiz` (src/server/learning/evaluation.ts) can do real
- * correct/incorrect grading instead of falling back to its
- * completeness-only heuristic.
+ * `expectedAnswers` along with the evaluate request, so the AI grader
+ * (src/server/grading/grade-with-claude.ts) can judge accuracy against a
+ * known correct answer instead of guessing at relevance/completeness.
  *
  * Degrades gracefully per section 18 ("must remain usable even with
  * imperfect generated lessons"): if content is too short/sparse to build

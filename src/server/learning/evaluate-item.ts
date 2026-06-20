@@ -3,7 +3,8 @@
  * section 7.3-7.4 of docs/LEARNING_EXPERIENCE_REDESIGN_AGENT.md).
  *
  * Responsibility of this module: load today's DailyPlan + item, run
- * rule-based scoring (evaluation.ts), upsert the LessonEvaluation record
+ * AI-powered scoring via the claude CLI (grade-with-claude.ts), upsert the
+ * LessonEvaluation record
  * (idempotent on dailyPlanId+itemId, see section 13.1), decide completion
  * by combining tracking-side LearningSession metrics with the evaluation
  * score (completion.ts), and update the DailyPlan item + DailyStats when an
