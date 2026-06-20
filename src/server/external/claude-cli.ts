@@ -49,3 +49,38 @@ export async function runClaude(
 
   return trimmed
 }
+
+export class ClaudeJsonParseError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'ClaudeJsonParseError'
+  }
+}
+
+/**
+ * Strips a leading/trailing markdown code fence if present. Confirmed via
+ * live testing that the claude CLI sometimes wraps JSON output in
+ * ```json ... ``` even when explicitly told not to add any extra
+ * formatting, so this is a required defensive step before JSON.parse, not
+ * speculative hardening.
+ */
+function stripMarkdownFence(text: string): string {
+  const match = text.match(/^```(?:json)?\s*\n([\s\S]*?)\n```$/)
+  return (match ? match[1] : text).trim()
+}
+
+export async function runClaudeJson<T>(
+  prompt: string,
+  opts?: { model?: string; timeoutMs?: number }
+): Promise<T> {
+  const raw = await runClaude(prompt, opts)
+  const stripped = stripMarkdownFence(raw)
+
+  try {
+    return JSON.parse(stripped) as T
+  } catch {
+    throw new ClaudeJsonParseError(
+      `claude CLI returned invalid JSON: ${stripped.slice(0, 200)}`
+    )
+  }
+}
