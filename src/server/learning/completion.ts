@@ -21,7 +21,7 @@
  *   Dev English:  score >= 60
  */
 
-import { PASSING_SCORE, type LessonType } from '@/server/learning/evaluation'
+import { PASSING_SCORE, type LessonType } from '@/server/grading/grade-with-claude'
 
 export type SessionMetricsForCompletion = {
   audioProgressPercent?: number | null

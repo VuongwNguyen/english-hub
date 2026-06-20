@@ -3,7 +3,7 @@ import {
   evaluateItem,
   EvaluateItemError,
 } from '@/server/learning/evaluate-item'
-import type { EvaluationInput } from '@/server/learning/evaluation'
+import type { EvaluationInput } from '@/server/grading/grade-with-claude'
 
 export async function POST(
   request: Request,
