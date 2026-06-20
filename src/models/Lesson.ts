@@ -117,6 +117,18 @@ const LessonSchema = new Schema(
       type: Number,
       default: 0,
     },
+    // Vietnamese translation cache (on-demand, see
+    // src/server/learning/translate-item.ts). Additive-only optional
+    // fields — existing documents simply have them as null until the first
+    // learner toggles "Xem nghĩa tiếng Việt" for that lesson.
+    translatedContent: {
+      type: String,
+      default: null,
+    },
+    translatedAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,
