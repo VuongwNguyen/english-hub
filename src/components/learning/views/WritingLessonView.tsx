@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import type { LessonViewProps } from '../lesson-view-types'
+import { TranslatableContent } from '../TranslatableContent'
 import { useDebouncedTextTracking } from '../useDebouncedTextTracking'
 
 // Soft minimum before "Check my answer" is enabled — matches the
@@ -33,7 +34,7 @@ export function WritingLessonView({
     <section className="rounded-3xl border border-hairline bg-surface p-5 shadow-card sm:p-6">
       <p className="text-xs uppercase tracking-[0.25em] text-gold">Writing</p>
       <h2 className="mt-2 font-display text-xl font-medium text-ink">{item.title}</h2>
-      <p className="mt-3 whitespace-pre-wrap text-ink-soft">{item.content}</p>
+      <TranslatableContent itemId={item.id} content={item.content} />
 
       <textarea
         value={text}

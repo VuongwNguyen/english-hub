@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { LessonViewProps } from '../lesson-view-types'
+import { TranslatableContent } from '../TranslatableContent'
 
 // completion.ts: speaking passes when recordedSeconds >= 20 OR
 // speechAttemptCount >= 2 (section 8.4). The UI mirrors that 20s target as
@@ -318,7 +319,11 @@ export function SpeakingLessonView({
 
       <div className="mt-3 rounded-2xl border border-hairline bg-surface-soft p-4">
         <p className="text-xs uppercase tracking-wide text-muted">Prompt</p>
-        <p className="mt-1 whitespace-pre-wrap text-ink-soft">{item.content}</p>
+        <TranslatableContent
+          itemId={item.id}
+          content={item.content}
+          className="mt-1"
+        />
       </div>
 
       {!showFallback && (

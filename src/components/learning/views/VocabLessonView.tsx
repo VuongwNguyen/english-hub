@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import type { LessonViewProps } from '../lesson-view-types'
+import { TranslatableContent } from '../TranslatableContent'
 
 // completion.ts: vocab passes when practiceCount >= 5 OR evaluation score
 // >= 60. There is no stored quiz/target-word list on the Lesson model (see
@@ -86,7 +87,7 @@ export function VocabLessonView({
       <h2 className="mt-2 font-display text-xl font-medium text-ink">{item.title}</h2>
 
       {entries.length === 0 ? (
-        <p className="mt-3 whitespace-pre-wrap text-ink-soft">{item.content}</p>
+        <TranslatableContent itemId={item.id} content={item.content} />
       ) : (
         <div className="mt-4 grid gap-2">
           {entries.map((entry) => {

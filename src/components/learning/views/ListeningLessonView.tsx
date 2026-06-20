@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LessonViewProps } from '../lesson-view-types'
 import { generateListeningQuiz, type QuizQuestion } from '../listening-quiz'
+import { TranslatableContent } from '../TranslatableContent'
 
 // completion.ts: listening passes when audioProgressPercent >= 75 AND quiz
 // score >= 60. The quiz only needs to appear once that threshold is
@@ -256,7 +257,7 @@ export function ListeningLessonView({
         </>
       ) : (
         <>
-          <p className="mt-3 whitespace-pre-wrap text-ink-soft">{item.content}</p>
+          <TranslatableContent itemId={item.id} content={item.content} />
           {!hasMarkedRead && (
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <button
