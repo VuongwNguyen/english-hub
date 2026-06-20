@@ -30,11 +30,14 @@ import { LessonEvaluation } from '@/models/LessonEvaluation'
 import { recalculateDailyStats } from '@/server/stats'
 import { isItemDone } from '@/server/learning/progress'
 import {
-  evaluateLesson,
+  gradeLesson,
+  GradingError,
   PASSING_SCORE,
   type EvaluationInput,
   type LessonType,
-} from '@/server/learning/evaluation'
+  type ScoringResult,
+} from '@/server/grading/grade-with-claude'
+import { Lesson } from '@/models/Lesson'
 import { isCompletionRuleSatisfied } from '@/server/learning/completion'
 import { bumpLessonReviewPriority } from '@/server/rotation'
 
@@ -90,8 +93,21 @@ export async function evaluateItem({
 
   const safeInput: EvaluationInput = input ?? {}
 
-  // Run rule-based scoring (no external API calls).
-  const { score, rubric, feedback } = evaluateLesson(lessonType, safeInput)
+  const lesson = item.lessonId ? await Lesson.findById(item.lessonId) : null
+  const lessonContent = lesson?.content ?? item.content
+
+  let gradingResult: ScoringResult
+
+  try {
+    gradingResult = await gradeLesson(lessonType, lessonContent, safeInput)
+  } catch (error) {
+    if (error instanceof GradingError) {
+      throw new EvaluateItemError('Failed to grade submission, please try again', 502)
+    }
+    throw error
+  }
+
+  const { score, rubric, feedback } = gradingResult
   const passed = score >= PASSING_SCORE
 
   // Pull tracking-side numbers from the LearningSession, NOT from the
