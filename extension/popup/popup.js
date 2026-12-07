@@ -12,6 +12,7 @@ function render(res) {
   found = res.items;
   if (!found.length) {
     $('status').textContent = `${res.sourceLabel}: nothing extractable on this page. Select text and right-click → "Save selection".`;
+    if (res.diag) $('msg').textContent = res.diag;
     return;
   }
   $('status').textContent = `${res.sourceLabel} · ${found.length} item(s) found` + (found.length > 15 ? ' — pick the ones you want' : '');
