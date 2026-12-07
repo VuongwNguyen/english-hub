@@ -6,8 +6,8 @@ async function getInbox() {
 }
 async function addClips(clips) {
   const inbox = await getInbox();
-  const { synced = [] } = await api.storage.local.get('synced');
-  const have = new Set([...inbox.map((c) => c.clipId), ...synced]);
+  // Only dedupe against the inbox: the hub dedupes stored clips itself, so a word deleted in the hub can be clipped again.
+  const have = new Set(inbox.map((c) => c.clipId));
   let added = 0, duplicate = 0;
   for (const c of clips) {
     if (have.has(c.clipId)) { duplicate++; continue; }

@@ -75,7 +75,7 @@
 
  <section class="page" id="page-vocabulary">
   <div class="toolbar"><div class="toolbar-left"><input id="vocabSearch" placeholder="Search word, meaning..." style="min-width:230px"><select id="vocabFilter"><option value="">All topics</option><option>Greetings</option><option>Personal information</option><option>Family</option><option>Work</option><option>Food</option><option>Daily routine</option><option>Other</option></select></div><div class="toolbar-right"><button class="btn primary" data-add="vocabulary">＋ Add vocabulary</button></div></div>
-  <div class="card"><div class="section-head"><h2>Vocabulary notebook</h2><span class="muted" id="vocabCount">0 words</span></div><div class="table-wrap"><table class="table"><thead><tr><th>Word / phrase</th><th>Meaning</th><th>Pronunciation</th><th>Example</th><th>Topic</th><th></th></tr></thead><tbody id="vocabRows"></tbody></table></div></div>
+  <div class="card"><div class="section-head"><h2>Vocabulary notebook</h2><span style="display:flex;gap:10px;align-items:center"><span class="muted" id="vocabCount">0 words</span><button class="btn small danger" id="vocabDeleteShown">Delete shown</button></span></div><div class="table-wrap"><table class="table"><thead><tr><th>Word / phrase</th><th>Meaning</th><th>Pronunciation</th><th>Example</th><th>Topic</th><th></th></tr></thead><tbody id="vocabRows"></tbody></table></div></div>
  </section>
 
  <section class="page" id="page-grammar">
@@ -150,6 +150,11 @@ window.addEventListener('message',e=>{const d=e.data;if(e.source!==window||!d||d
  if(d.type==='present'){document.getElementById('saveStatus').textContent='Collector extension connected';document.getElementById('extStatus').textContent='Collector extension: connected ✓'}
  if(d.type==='clips'&&d.clips.length){const ids=mergeClips(d.clips);window.postMessage({mej:true,from:'hub',type:'ack',ids},'*')}});
 window.postMessage({mej:true,from:'hub',type:'hub-ready'},'*');
+document.getElementById('vocabDeleteShown').onclick=()=>{const q=(document.getElementById('vocabSearch').value||'').toLowerCase(),f=document.getElementById('vocabFilter').value||'';
+ const hit=v=>(!q||[v.word,v.meaning,v.example].join(' ').toLowerCase().includes(q))&&(!f||v.topic===f);
+ const n=state.vocabulary.filter(hit).length;if(!n)return toast('Nothing to delete');
+ if(!confirm(`Delete ${n} word(s) currently shown${q||f?' (filtered)':' (ALL vocabulary)'}? This cannot be undone.`))return;
+ state.vocabulary=state.vocabulary.filter(v=>!hit(v));save();toast(`Deleted ${n} word(s)`)};
 renderAll();
 </script>
 </body></html>
