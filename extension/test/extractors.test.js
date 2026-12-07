@@ -61,6 +61,14 @@ test('Engame real page: grammar (tenses)', () => {
   assert.match(g.example, /→/);
 });
 
+test('Engame flashcard progress -> vocab clips (wrong words first)', () => {
+  const words = [{ word: 'a', meaning: 'một', phonetic: '/eɪ/', level: 'A1', type: 'article', meaningEn: 'x' }, { word: 'about', meaning: 'về', phonetic: '/əˈbaʊt/', level: 'A1', type: 'adverb' }, { word: 'unseen', meaning: 'z' }];
+  const r = X.fromEngameProgress(words, { 0: { correctCount: 2, wrongCount: 0 }, 1: { correctCount: 0, wrongCount: 3 } }, 'https://engame.io.vn/vi/');
+  assert.deepEqual(r.items.map((i) => i.word), ['about', 'a']);
+  assert.equal(r.items[1].meaning, '(article) một — x');
+  assert.equal(r.items[0].stats, 'đúng 0 · sai 3');
+});
+
 test('clipId is stable; unsupported host yields nothing', () => {
   const a = run('cambridge-synthetic.html', 'https://dictionary.cambridge.org/dictionary/english/resilient').items[0];
   const b = run('cambridge-synthetic.html', 'https://dictionary.cambridge.org/dictionary/english/resilient').items[0];

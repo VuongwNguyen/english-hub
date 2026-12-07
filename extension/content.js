@@ -2,7 +2,18 @@ const api = typeof browser !== "undefined" ? browser : chrome; // Firefox: promi
 // Runs on supported learning sites. Answers popup requests with extracted clips.
 api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg && msg.cmd === 'extract') {
-    sendResponse(self.MEJ_EXTRACT.extract(document, location.href));
+    const res = self.MEJ_EXTRACT.extract(document, location.href);
+    // Engame flashcard app page: no lesson content, but progress is in localStorage.
+    if (res.source === 'engame' && document.getElementById('start-btn') && localStorage.getItem('eq_word_data')) {
+      fetch('/words.json')
+        .then((r) => r.json())
+        .then((words) =>
+          sendResponse(self.MEJ_EXTRACT.fromEngameProgress(words, JSON.parse(localStorage.getItem('eq_word_data')), location.href))
+        )
+        .catch(() => sendResponse(res));
+      return true;
+    }
+    sendResponse(res);
   } else if (msg && msg.cmd === 'selection') {
     const sel = window.getSelection();
     const text = sel ? sel.toString() : '';

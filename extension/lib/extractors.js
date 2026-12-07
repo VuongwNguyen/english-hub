@@ -372,6 +372,31 @@
     };
   }
 
+  // Engame flashcard app (engame.io.vn/vi/): progress lives in localStorage `eq_word_data`
+  // ({ [indexInWordsJson]: {correctCount, wrongCount, ...} }); word list is /words.json.
+  function fromEngameProgress(words, wordData, url) {
+    const items = [];
+    for (const [idx, rec] of Object.entries(wordData || {})) {
+      const w = words[+idx];
+      if (!w || !rec || !((rec.correctCount || 0) + (rec.wrongCount || 0) > 0)) continue;
+      const pos = w.type ? `(${w.type}) ` : '';
+      items.push({
+        type: 'vocabulary',
+        word: w.word,
+        meaning: `${pos}${w.meaning}${w.meaningEn ? ' — ' + w.meaningEn : ''}`,
+        ipa: w.phonetic || '',
+        example: '',
+        topic: 'Other',
+        level: w.level || '',
+        stats: `đúng ${rec.correctCount || 0} · sai ${rec.wrongCount || 0}`,
+        _wrong: rec.wrongCount || 0,
+      });
+    }
+    items.sort((x, y) => y._wrong - x._wrong || x.word.localeCompare(y.word));
+    items.forEach((i) => delete i._wrong);
+    return { source: 'engame', sourceLabel: SOURCE_LABEL.engame, pageType: 'flashcard-progress', items: finalize(items, 'engame', url) };
+  }
+
   // Build a vocabulary clip from a user text selection.
   function fromSelection(selection, context, url) {
     const word = clean(selection).slice(0, 120);
@@ -387,7 +412,7 @@
     return done;
   }
 
-  const api = { extract, fromSelection, detectSource, SOURCE_LABEL };
+  const api = { extract, fromSelection, fromEngameProgress, detectSource, SOURCE_LABEL };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MEJ_EXTRACT = api;
 })(typeof self !== 'undefined' ? self : this);

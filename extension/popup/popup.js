@@ -25,7 +25,7 @@ function render(res) {
     const h = document.createElement('b');
     h.textContent = it.word || it.title;
     const p = document.createElement('p');
-    p.textContent = it.meaning || it.rule || it.content || it.url || '';
+    p.textContent = (it.stats ? `[${it.stats}] ` : '') + (it.meaning || it.rule || it.content || it.url || '');
     box.append(tag, h, p);
     d.append(cb, box);
     $('items').append(d);
