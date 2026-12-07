@@ -16,13 +16,10 @@
  <div class="nav-label">WORKSPACE</div>
  <nav class="nav" id="nav">
   <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
-  <button data-page="roadmap"><span class="ico">▦</span>Learning roadmap</button>
   <button data-page="vocabulary"><span class="ico">Aa</span>Vocabulary</button>
   <button data-page="grammar"><span class="ico">✎</span>Grammar</button>
   <button data-page="listening"><span class="ico">♫</span>Listening</button>
-  <button data-page="speaking"><span class="ico">◉</span>Speaking</button>
   <button data-page="notes"><span class="ico">▤</span>Study notes</button>
-  <button data-page="statistics"><span class="ico">▥</span>Statistics</button>
  </nav>
  <div class="nav-label">DATA</div>
  <nav class="nav"><button id="exportSide"><span class="ico">⇩</span>Export backup</button><button id="importSide"><span class="ico">⇧</span>Import backup</button></nav>
@@ -36,28 +33,28 @@
 
  <section class="page active" id="page-dashboard">
   <div class="grid stats">
-   <div class="card stat"><div class="stat-top"><span>Roadmap progress</span><span>◫</span></div><div class="stat-value" id="statProgress">0%</div><div class="stat-note" id="statLessons">0 / 60 lessons completed</div></div>
-   <div class="card stat"><div class="stat-top"><span>Words collected</span><span>Aa</span></div><div class="stat-value" id="statWords">0</div><div class="stat-note">Vocabulary saved</div></div>
-   <div class="card stat"><div class="stat-top"><span>Study records</span><span>✎</span></div><div class="stat-value" id="statRecords">0</div><div class="stat-note">Notes, grammar & practice</div></div>
-   <div class="card stat"><div class="stat-top"><span>Current week</span><span>⌁</span></div><div class="stat-value" id="statWeek">01</div><div class="stat-note">12-week beginner journey</div></div>
+   <div class="card stat"><div class="stat-top"><span>Vocabulary</span><span>Aa</span></div><div class="stat-value" id="statWords">0</div><div class="stat-note">words saved</div></div>
+   <div class="card stat"><div class="stat-top"><span>Grammar</span><span>✎</span></div><div class="stat-value" id="statGrammar">0</div><div class="stat-note">notes</div></div>
+   <div class="card stat"><div class="stat-top"><span>Listening</span><span>♫</span></div><div class="stat-value" id="statListening">0</div><div class="stat-note">resources</div></div>
+   <div class="card stat"><div class="stat-top"><span>Study notes</span><span>▤</span></div><div class="stat-value" id="statNotes">0</div><div class="stat-note">notes</div></div>
   </div>
   <div class="grid dash-grid">
    <div class="card">
-    <div class="section-head"><h2>12-week learning roadmap</h2><button class="btn small soft" data-go="roadmap">View roadmap →</button></div>
-    <div style="display:flex;justify-content:space-between;font-size:13px"><span class="muted">Overall progress</span><b id="roadPercent">0%</b></div>
-    <div class="progress-track" style="margin-top:9px"><div class="progress-fill" id="roadBar" style="width:0%"></div></div>
-    <div class="week-strip" id="weekStrip"></div><div class="muted" style="font-size:12px">Complete lessons to fill your journey.</div>
-    <div class="today-box"><div class="today-row"><div><div class="eyebrow">START HERE</div><b id="todayTitle">Week 1 · Greetings & alphabet</b></div><span class="pill" id="todayStatus">Not started</span></div><p class="muted" id="todayDesc" style="font-size:13px;margin:8px 0 12px">Learn basic greetings, alphabet sounds and simple introductions.</p><button class="btn primary small" data-go="roadmap">Continue learning →</button></div>
+    <div class="section-head"><h2>How it works</h2></div>
+    <ol style="margin:0;padding-left:20px;line-height:1.9;font-size:14px">
+     <li>Open a lesson on VOA, British Council, Cambridge, Engame or TalkEnglish.</li>
+     <li>Click the <b>Collector</b> extension icon → tick items → <b>Save selected to inbox</b>.<br><span class="muted" style="font-size:12px">Or select text → right-click → “Save selection to My English Journey”.</span></li>
+     <li>Keep this page open: clips arrive by themselves and appear in the tabs on the left.</li>
+    </ol>
+    <p class="muted" id="extStatus" style="font-size:12px;margin:12px 0 0">Collector extension: not detected (install it, then reload this page).</p>
    </div>
    <div class="card">
-    <div class="section-head"><h2>Quick access</h2><span class="muted" style="font-size:12px">Keep learning</span></div>
-    <div class="quick-grid">
+    <div class="section-head"><h2>Go to</h2></div>
+    <div class="quick-grid" style="grid-template-columns:1fr 1fr">
      <button class="quick" data-go="vocabulary"><span>📚</span><strong>Vocabulary</strong><small class="muted">Words & phrases</small></button>
      <button class="quick" data-go="grammar"><span>✍️</span><strong>Grammar</strong><small class="muted">Rules & examples</small></button>
      <button class="quick" data-go="listening"><span>🎧</span><strong>Listening</strong><small class="muted">Audio resources</small></button>
-     <button class="quick" data-go="speaking"><span>🎙️</span><strong>Speaking</strong><small class="muted">Speaking practice</small></button>
      <button class="quick" data-go="notes"><span>📝</span><strong>Study notes</strong><small class="muted">Your notebook</small></button>
-     <button class="quick" data-go="statistics"><span>📈</span><strong>Statistics</strong><small class="muted">Your progress</small></button>
     </div>
    </div>
   </div>
@@ -67,10 +64,6 @@
   </div>
  </section>
 
- <section class="page" id="page-roadmap">
-  <div class="card" style="margin-bottom:16px"><div class="section-head"><div><h2>Your 12-week roadmap</h2><div class="muted" style="font-size:12px;margin-top:4px">Beginner · Everyday communication · 45–60 minutes/day</div></div><span class="pill" id="roadmapCount">0 / 60 complete</span></div><div class="progress-track"><div class="progress-fill" id="roadmapBar" style="width:0%"></div></div></div>
-  <div id="roadmapList"></div>
- </section>
 
  <section class="page" id="page-vocabulary">
   <div class="toolbar"><div class="toolbar-left"><input id="vocabSearch" placeholder="Search word, meaning..." style="min-width:230px"><select id="vocabFilter"><option value="">All topics</option><option>Greetings</option><option>Personal information</option><option>Family</option><option>Work</option><option>Food</option><option>Daily routine</option><option>Other</option></select></div><div class="toolbar-right"><button class="btn primary" data-add="vocabulary">＋ Add vocabulary</button></div></div>
@@ -85,23 +78,11 @@
   <div class="toolbar"><div class="muted">Keep useful audio, videos and learning links in one place.</div><button class="btn primary" data-add="listening">＋ Add resource</button></div><div class="grid two-col" id="listeningList"></div>
  </section>
 
- <section class="page" id="page-speaking">
-  <div class="toolbar"><div class="muted">Record what you practised, the topic and what to improve next.</div><button class="btn primary" data-add="speaking">＋ Add practice</button></div><div id="speakingList" class="grid two-col"></div>
- </section>
 
  <section class="page" id="page-notes">
   <div class="toolbar"><div class="muted">A personal journal for everything you learn.</div><button class="btn primary" data-add="notes">＋ New note</button></div><div class="grid two-col" id="notesList"></div>
  </section>
 
- <section class="page" id="page-statistics">
-  <div class="grid stats">
-   <div class="card stat"><div class="stat-top">Lessons completed</div><div class="stat-value" id="sLessons">0</div><div class="stat-note">Out of 60 roadmap lessons</div></div>
-   <div class="card stat"><div class="stat-top">Vocabulary</div><div class="stat-value" id="sWords">0</div><div class="stat-note">Words & phrases saved</div></div>
-   <div class="card stat"><div class="stat-top">Listening resources</div><div class="stat-value" id="sListen">0</div><div class="stat-note">Saved resources</div></div>
-   <div class="card stat"><div class="stat-top">Speaking sessions</div><div class="stat-value" id="sSpeak">0</div><div class="stat-note">Practice records</div></div>
-  </div>
-  <div class="grid two-col"><div class="card"><div class="section-head"><h2>Learning progress by week</h2><span class="muted" style="font-size:12px">Completed lessons</span></div><div class="bars" id="weeklyBars"></div></div><div class="card"><h2 style="margin-bottom:12px">Your learning summary</h2><div id="summaryRows"></div><p class="footer-note">Statistics are calculated from the records saved in this browser.</p></div></div>
- </section>
  <p class="footer-note">My English Journey · Your data stays in this browser. Export a backup regularly so you can keep your progress safe.</p>
 </main>
 </div>
@@ -111,41 +92,20 @@
 <div class="toast" id="toast"></div>
 <script>
 const KEY='myEnglishJourney.v1';
-const weeks=[
-['Alphabet, sounds & greetings','Learn the alphabet, basic sounds, greetings and polite expressions.',['English alphabet and letter names','Basic vowel and consonant sounds','Hello, goodbye and polite phrases','Introducing yourself','Numbers 0–20']],
-['Introducing yourself','Talk about your name, country, age, contact details and simple personal facts.',['Subject pronouns: I, you, he, she','Verb to be: am / is / are','Countries and nationalities','Numbers, age and contact details','Simple questions: What, Where, How']],
-['Family & people','Describe family members and people around you.',['Family members','Possessive adjectives: my, your, his, her','Have / has','Adjectives to describe people','This, that, these, those']],
-['Work & everyday life','Talk about jobs, workplaces and routines.',['Jobs and workplaces','Present Simple: affirmative','Daily routine verbs','Present Simple: negative','Questions with do / does']],
-['Food & shopping','Order food, ask prices and talk about quantities.',['Food and drinks','Countable and uncountable nouns','Some / any / a lot of','Prices and shopping phrases','Ordering at a café']],
-['Time & activities','Talk about schedules, current activities and free time.',['Days, months and telling the time','Adverbs of frequency','Present Continuous','Present Simple vs Present Continuous','Making plans']],
-['Hobbies & interests','Talk about what you like, dislike and enjoy doing.',['Hobbies and free-time activities','Like / love / enjoy + V-ing','Preferences and opinions','Connectors: and, but, because','Ask follow-up questions']],
-['Travel & transport','Ask for directions, use transport and handle simple travel situations.',['Transport and places in town','Can / can’t for ability','Asking for and giving directions','Could you…? polite requests','Travel conversations']],
-['Health & feelings','Describe feelings and basic health needs.',['Body and common symptoms','Feelings and emotions','Should / shouldn’t','At the pharmacy or clinic','Giving simple advice']],
-['Past experiences','Talk about yesterday, last weekend and past events.',['Past Simple: was / were','Regular past verbs','Common irregular verbs','Past Simple questions and negatives','Tell a short story']],
-['Social conversations','Start, continue and end everyday conversations.',['Small talk and introductions','Invitations and responses','Making suggestions','Talking on the phone','Clarifying and asking someone to repeat']],
-['Review & real-life practice','Combine your skills in longer everyday conversations.',['Review: personal information and routines','Role-play: restaurant and shopping','Role-play: directions and travel','Talk about past and future plans','Final self-introduction and conversation']]
-];
 const defaultState={version:1,createdAt:new Date().toISOString(),lessons:{},vocabulary:[],grammar:[],listening:[],speaking:[],notes:[]};
 let state=loadState(),currentPage='dashboard',editing=null;
 function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.version===1?{...defaultState,...s}:structuredClone(defaultState)}catch(e){return structuredClone(defaultState)}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));document.getElementById('saveStatus').textContent='Saved just now';renderAll()}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function totalLessons(){return weeks.reduce((n,w)=>n+w[2].length,0)}
-function completed(){return Object.values(state.lessons).filter(Boolean).length}
-function percent(){return Math.round(completed()/totalLessons()*100)}
-function currentWeek(){for(let i=0;i<weeks.length;i++)if(weeks[i][2].some((_,j)=>!state.lessons[`${i}-${j}`]))return i;return 11}
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 function go(page){currentPage=page;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.querySelectorAll('#nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));let names={dashboard:'Welcome back, learner 👋',roadmap:'Learning roadmap',vocabulary:'Vocabulary notebook',grammar:'Grammar library',listening:'Listening resources',speaking:'Speaking practice',notes:'Study notes',statistics:'Your learning statistics'};document.getElementById('pageTitle').textContent=names[page];document.getElementById('eyebrow').textContent=page==='dashboard'?'YOUR LEARNING SPACE':'MY ENGLISH JOURNEY';document.getElementById('sidebar').classList.remove('open');renderAll()}
-function renderAll(){renderDashboard();renderRoadmap();renderVocabulary();renderGrammar();renderListening();renderSpeaking();renderNotes();renderStats()}
-function renderDashboard(){let c=completed(),p=percent(),w=currentWeek();document.getElementById('statProgress').textContent=p+'%';document.getElementById('statLessons').textContent=`${c} / ${totalLessons()} lessons completed`;document.getElementById('statWords').textContent=state.vocabulary.length;document.getElementById('statRecords').textContent=state.grammar.length+state.notes.length+state.speaking.length;document.getElementById('statWeek').textContent=String(w+1).padStart(2,'0');document.getElementById('roadPercent').textContent=p+'%';document.getElementById('roadBar').style.width=p+'%';document.getElementById('weekStrip').innerHTML=weeks.map((a,i)=>`<div class="week-dot ${a[2].every((_,j)=>state.lessons[`${i}-${j}`])?'done':i===w?'current':''}" title="Week ${i+1}"></div>`).join('');let wi=w,idx=weeks[wi][2].findIndex((_,j)=>!state.lessons[`${wi}-${j}`]);if(idx<0)idx=0;document.getElementById('todayTitle').textContent=`Week ${wi+1} · ${weeks[wi][0]}`;document.getElementById('todayDesc').textContent=weeks[wi][2][idx];let count=weeks[wi][2].filter((_,j)=>state.lessons[`${wi}-${j}`]).length;document.getElementById('todayStatus').textContent=count===5?'Completed':count?'In progress':'Not started';document.getElementById('todayStatus').className='pill '+(count===5?'done':count?'progress':'');document.getElementById('recentWords').innerHTML=state.vocabulary.length?state.vocabulary.slice(-4).reverse().map(v=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(v.word)}</b><div class="muted" style="font-size:12px">${esc(v.meaning)}</div></div><span class="muted" style="font-size:11px">${esc(v.topic||'Other')}</span></div>`).join(''):'<div class="empty">No vocabulary yet.<b>Add your first word</b></div>';document.getElementById('recentNotes').innerHTML=state.notes.length?state.notes.slice(-3).reverse().map(n=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(n.title)}</b><div class="muted" style="font-size:12px">${esc(n.content).slice(0,90)}</div></div>`).join(''):'<div class="empty">Your learning journal is waiting.<b>Create your first note</b></div>'}
-function renderRoadmap(){let c=completed();document.getElementById('roadmapCount').textContent=`${c} / ${totalLessons()} complete`;document.getElementById('roadmapBar').style.width=percent()+'%';document.getElementById('roadmapList').innerHTML=weeks.map((w,i)=>{let done=w[2].filter((_,j)=>state.lessons[`${i}-${j}`]).length;return `<div class="card week-card"><div class="week-head"><div><div class="eyebrow">WEEK ${String(i+1).padStart(2,'0')}</div><h3>${esc(w[0])}</h3><div class="muted" style="font-size:12px;margin-top:3px">${esc(w[1])}</div></div><span class="pill ${done===5?'done':done?'progress':''}">${done}/5 completed</span></div><div class="progress-track" style="margin-top:12px"><div class="progress-fill" style="width:${done/5*100}%"></div></div><div class="lesson-list">${w[2].map((l,j)=>`<label class="lesson"><input class="check lesson-check" type="checkbox" data-key="${i}-${j}" ${state.lessons[`${i}-${j}`]?'checked':''}><span><span class="lesson-title">${esc(l)}</span><span class="lesson-sub" style="display:block">${state.lessons[`${i}-${j}`]?'Completed':'Mark when you finish this lesson'}</span></span></label>`).join('')}</div></div>`}).join('')}
+function renderAll(){renderDashboard();renderVocabulary();renderGrammar();renderListening();renderNotes()}
+function renderDashboard(){const $=id=>document.getElementById(id);$('statWords').textContent=state.vocabulary.length;$('statGrammar').textContent=state.grammar.length;$('statListening').textContent=state.listening.length;$('statNotes').textContent=state.notes.length;document.getElementById('recentWords').innerHTML=state.vocabulary.length?state.vocabulary.slice(-4).reverse().map(v=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(v.word)}</b><div class="muted" style="font-size:12px">${esc(v.meaning)}</div></div><span class="muted" style="font-size:11px">${esc(v.topic||'Other')}</span></div>`).join(''):'<div class="empty">No vocabulary yet.<b>Add your first word</b></div>';document.getElementById('recentNotes').innerHTML=state.notes.length?state.notes.slice(-3).reverse().map(n=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(n.title)}</b><div class="muted" style="font-size:12px">${esc(n.content).slice(0,90)}</div></div>`).join(''):'<div class="empty">Your learning journal is waiting.<b>Create your first note</b></div>'}
 function renderVocabulary(){let q=(document.getElementById('vocabSearch')?.value||'').toLowerCase(),f=document.getElementById('vocabFilter')?.value||'';let rows=state.vocabulary.filter(v=>(!q||[v.word,v.meaning,v.example].join(' ').toLowerCase().includes(q))&&(!f||v.topic===f));document.getElementById('vocabCount').textContent=`${rows.length} words`;document.getElementById('vocabRows').innerHTML=rows.length?rows.slice().reverse().map(v=>`<tr><td><span class="word">${esc(v.word)}</span>${v.source?`<div class="muted" style="font-size:11px">${v.sourceUrl?`<a class="link" href="${esc(v.sourceUrl)}" target="_blank" rel="noopener">${esc(v.source)}</a>`:esc(v.source)}</div>`:''}</td><td>${esc(v.meaning)}</td><td>${esc(v.ipa||'—')}</td><td>${esc(v.example||'—')}</td><td><span class="pill">${esc(v.topic||'Other')}</span></td><td><button class="btn small danger" data-delete="vocabulary" data-id="${v.id}">Delete</button></td></tr>`).join(''):'<tr><td colspan="6"><div class="empty"><b>No vocabulary found</b>Add words you learn to build your personal dictionary.</div></td></tr>'}
 function cardList(type,el){let arr=state[type];let empty={grammar:'No grammar notes yet. Save a rule or sentence structure.',listening:'No listening resources yet. Save a useful audio or video.',speaking:'No speaking sessions yet. Record your practice here.',notes:'No notes yet. Write down what you learned today.'}[type];el.innerHTML=arr.length?arr.slice().reverse().map(x=>`<article class="card note-card"><div class="section-head"><h3>${esc(x.title||x.topic||'Untitled')}</h3><button class="btn small danger" data-delete="${type}" data-id="${x.id}">Delete</button></div>${x.url?`<p style="margin-bottom:8px"><a class="link" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></p>`:''}<p>${esc(x.content||x.rule||x.example||'')}</p>${x.example?`<p style="margin-top:8px"><b>Example:</b> ${esc(x.example)}</p>`:''}<div class="note-meta">${esc(x.category||x.level||x.duration||'')} · ${esc(x.date||'')}${x.source?` · ${x.sourceUrl?`<a class="link" href="${esc(x.sourceUrl)}" target="_blank" rel="noopener">${esc(x.source)}</a>`:esc(x.source)}`:''}</div></article>`).join(''):`<div class="card empty"><b>${empty}</b>Use “Add” to create your first entry.</div>`}
 function renderGrammar(){cardList('grammar',document.getElementById('grammarList'))}
 function renderListening(){cardList('listening',document.getElementById('listeningList'))}
-function renderSpeaking(){cardList('speaking',document.getElementById('speakingList'))}
 function renderNotes(){cardList('notes',document.getElementById('notesList'))}
-function renderStats(){let c=completed();document.getElementById('sLessons').textContent=c;document.getElementById('sWords').textContent=state.vocabulary.length;document.getElementById('sListen').textContent=state.listening.length;document.getElementById('sSpeak').textContent=state.speaking.length;document.getElementById('weeklyBars').innerHTML=weeks.map((w,i)=>{let n=w[2].filter((_,j)=>state.lessons[`${i}-${j}`]).length;return `<div class="bar-col"><div class="bar" style="height:${n/5*100}%"></div><span class="bar-label">W${i+1}</span></div>`}).join('');document.getElementById('summaryRows').innerHTML=[['Roadmap completion',percent()+'%'],['Vocabulary saved',state.vocabulary.length],['Grammar notes',state.grammar.length],['Listening resources',state.listening.length],['Speaking sessions',state.speaking.length],['Study notes',state.notes.length]].map(([a,b])=>`<div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px"><span class="muted">${a}</span><b>${b}</b></div>`).join('')}
 const fields={
  vocabulary:[['word','Word / phrase','text',true],['meaning','Vietnamese meaning','text',true],['ipa','Pronunciation / IPA','text'],['example','Example sentence','textarea'],['topic','Topic','select']],
  grammar:[['title','Grammar topic / structure','text',true],['rule','Rule / explanation','textarea',true],['example','Example sentence','textarea'],['category','Level / topic','text']],
@@ -159,7 +119,6 @@ function exportData(){let blob=new Blob([JSON.stringify({...state,exportedAt:new
 function importData(file){let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(d&&d.mejClips&&Array.isArray(d.clips)){mergeClips(d.clips);return}if(!d||d.version!==1||!d.lessons||!Array.isArray(d.vocabulary))throw Error();if(!confirm('Import backup and replace the learning data currently stored in this browser? Export your current data first if you want to keep it.'))return;state={...defaultState,...d};save();toast('Backup imported successfully')}catch(e){alert('This file is not a valid My English Journey backup.')}};r.readAsText(file)}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
 document.body.addEventListener('click',e=>{let g=e.target.closest('[data-go]');if(g)go(g.dataset.go);let a=e.target.closest('[data-add]');if(a)openModal(a.dataset.add);let d=e.target.closest('[data-delete]');if(d&&confirm('Delete this entry?')){state[d.dataset.delete]=state[d.dataset.delete].filter(x=>x.id!==d.dataset.id);save();toast('Entry deleted')}});
-document.getElementById('roadmapList').addEventListener('change',e=>{if(e.target.matches('.lesson-check')){state.lessons[e.target.dataset.key]=e.target.checked;save();toast(e.target.checked?'Lesson marked complete':'Lesson marked incomplete')}});
 document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();if(!editing)return;let obj=Object.fromEntries(new FormData(e.target).entries());obj.id=crypto.randomUUID?crypto.randomUUID():String(Date.now());state[editing.type].push(obj);save();closeModal();toast('Learning entry saved')});
 document.getElementById('modalClose').onclick=closeModal;document.getElementById('cancelModal').onclick=closeModal;document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
 document.getElementById('quickAdd').onclick=()=>openModal('notes');
@@ -180,7 +139,7 @@ function mergeClips(clips){let added=0,dup=0,bad=0;const done=[];
  toast(`Imported ${added} clip(s)${dup?`, ${dup} duplicate(s) skipped`:''}${bad?`, ${bad} invalid`:''}`);
  return done}
 window.addEventListener('message',e=>{const d=e.data;if(e.source!==window||!d||d.mej!==true||d.from!=='bridge')return;
- if(d.type==='present'){document.getElementById('saveStatus').textContent='Collector extension connected'}
+ if(d.type==='present'){document.getElementById('saveStatus').textContent='Collector extension connected';document.getElementById('extStatus').textContent='Collector extension: connected ✓'}
  if(d.type==='clips'&&d.clips.length){const ids=mergeClips(d.clips);window.postMessage({mej:true,from:'hub',type:'ack',ids},'*')}});
 window.postMessage({mej:true,from:'hub',type:'hub-ready'},'*');
 renderAll();
