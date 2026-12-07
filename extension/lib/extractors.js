@@ -267,6 +267,8 @@
         ],
       };
     }
+    // Flashcard app / landing pages have no lesson text: don't turn marketing copy into a note.
+    if (q(doc, '#start-btn') || /^\/[a-z]{2}\/?$/.test(new URL(url).pathname)) return { pageType: 'app', items: [] };
     return genericLesson(doc, url, 'Engame');
   }
 
