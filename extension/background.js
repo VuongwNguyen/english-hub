@@ -55,6 +55,15 @@ api.runtime.onMessage.addListener((msg, _s, sendResponse) => {
       await api.storage.local.set({ inbox, synced: [...new Set([...synced, ...ids])].slice(-5000) });
       await updateBadge(inbox.length);
       sendResponse({ left: inbox.length });
+    } else if (msg.cmd === 'saved') {
+      const { synced = [] } = await api.storage.local.get('synced');
+      sendResponse({ ids: [...synced, ...(await getInbox()).map((c) => c.clipId)] });
+    } else if (msg.cmd === 'forget') {
+      // clips deleted inside the hub: allow them to show up (and be saved) again
+      const gone = new Set(msg.ids || []);
+      const { synced = [] } = await api.storage.local.get('synced');
+      await api.storage.local.set({ synced: synced.filter((id) => !gone.has(id)) });
+      sendResponse({ ok: true });
     } else if (msg.cmd === 'clear') {
       await api.storage.local.set({ inbox: [] });
       await updateBadge(0);

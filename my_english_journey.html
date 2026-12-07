@@ -126,13 +126,14 @@ function closeModal(){document.getElementById('modalBackdrop').classList.remove(
 function exportData(){let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-english-journey-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Backup exported successfully')}
 function importData(file){let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(d&&d.mejClips&&Array.isArray(d.clips)){mergeClips(d.clips);return}if(!d||d.version!==1||!d.lessons||!Array.isArray(d.vocabulary))throw Error();if(!confirm('Import backup and replace the learning data currently stored in this browser? Export your current data first if you want to keep it.'))return;state={...defaultState,...d};save();toast('Backup imported successfully')}catch(e){alert('This file is not a valid My English Journey backup.')}};r.readAsText(file)}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
-document.body.addEventListener('click',e=>{let g=e.target.closest('[data-go]');if(g)go(g.dataset.go);let a=e.target.closest('[data-add]');if(a)openModal(a.dataset.add);let d=e.target.closest('[data-delete]');if(d&&confirm('Delete this entry?')){state[d.dataset.delete]=state[d.dataset.delete].filter(x=>x.id!==d.dataset.id);save();toast('Entry deleted')}});
+document.body.addEventListener('click',e=>{let g=e.target.closest('[data-go]');if(g)go(g.dataset.go);let a=e.target.closest('[data-add]');if(a)openModal(a.dataset.add);let d=e.target.closest('[data-delete]');if(d&&confirm('Delete this entry?')){forget(state[d.dataset.delete].filter(x=>x.id===d.dataset.id));state[d.dataset.delete]=state[d.dataset.delete].filter(x=>x.id!==d.dataset.id);save();toast('Entry deleted')}});
 document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();if(!editing)return;let obj=Object.fromEntries(new FormData(e.target).entries());obj.id=crypto.randomUUID?crypto.randomUUID():String(Date.now());state[editing.type].push(obj);save();closeModal();toast('Learning entry saved')});
 document.getElementById('modalClose').onclick=closeModal;document.getElementById('cancelModal').onclick=closeModal;document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
 document.getElementById('quickAdd').onclick=()=>openModal('notes');
 document.getElementById('exportBtn').onclick=exportData;document.getElementById('exportSide').onclick=exportData;document.getElementById('importSide').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
 document.getElementById('vocabSearch').addEventListener('input',renderVocabulary);document.getElementById('vocabFilter').addEventListener('change',renderVocabulary);
 document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function forget(list){const ids=list.map(x=>x.clipId).filter(Boolean);if(ids.length)window.postMessage({mej:true,from:'hub',type:'forget',ids},'*')}
 /* ---- Collector extension bridge: clips arrive via postMessage from the extension's content script ---- */
 const CLIP_TYPES=['vocabulary','grammar','listening','notes'];
 function mergeClips(clips){let added=0,dup=0,bad=0;const done=[];
@@ -154,7 +155,7 @@ document.getElementById('vocabDeleteShown').onclick=()=>{const q=(document.getEl
  const hit=v=>(!q||[v.word,v.meaning,v.example].join(' ').toLowerCase().includes(q))&&(!f||v.topic===f);
  const n=state.vocabulary.filter(hit).length;if(!n)return toast('Nothing to delete');
  if(!confirm(`Delete ${n} word(s) currently shown${q||f?' (filtered)':' (ALL vocabulary)'}? This cannot be undone.`))return;
- state.vocabulary=state.vocabulary.filter(v=>!hit(v));save();toast(`Deleted ${n} word(s)`)};
+ forget(state.vocabulary.filter(hit));state.vocabulary=state.vocabulary.filter(v=>!hit(v));save();toast(`Deleted ${n} word(s)`)};
 renderAll();
 </script>
 </body></html>

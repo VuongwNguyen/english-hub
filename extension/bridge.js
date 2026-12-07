@@ -12,6 +12,7 @@ const api = typeof browser !== "undefined" ? browser : chrome; // Firefox: promi
     const d = e.data;
     if (e.source !== window || !d || d.mej !== true || d.from !== 'hub') return;
     if (d.type === 'hub-ready' || d.type === 'pull') await push();
+    if (d.type === 'forget') await api.runtime.sendMessage({ cmd: 'forget', ids: d.ids });
     if (d.type === 'ack') await api.runtime.sendMessage({ cmd: 'ack', ids: d.ids });
   });
   api.storage.onChanged.addListener((ch, area) => {

@@ -8,8 +8,22 @@ async function refreshCount() {
   return inbox;
 }
 
-function render(res) {
-  found = res.items;
+let lastRes = null;
+async function render(res) {
+  lastRes = res;
+  const { ids } = await api.runtime.sendMessage({ cmd: 'saved' });
+  const saved = new Set(ids);
+  const showSaved = $('showSaved').checked;
+  const hidden = res.items.filter((i) => saved.has(i.clipId)).length;
+  found = showSaved ? res.items : res.items.filter((i) => !saved.has(i.clipId));
+  $('hiddenNote').textContent = hidden ? (showSaved ? `${hidden} already saved are shown` : `${hidden} already saved are hidden`) : '';
+  $('saveBtn').hidden = true;
+  $('tools').hidden = true;
+  $('items').innerHTML = '';
+  if (!found.length && res.items.length) {
+    $('status').textContent = `${res.sourceLabel}: everything on this page is already saved ✓`;
+    return;
+  }
   if (!found.length) {
     $('status').textContent = `${res.sourceLabel}: nothing extractable on this page. Select text and right-click → "Save selection".`;
     if (res.diag) $('msg').textContent = res.diag;
@@ -59,6 +73,7 @@ $('saveBtn').onclick = async () => {
   const picked = [...document.querySelectorAll('#items input:checked')].map((c) => found[+c.value]);
   const r = await api.runtime.sendMessage({ cmd: 'enqueue', clips: picked });
   $('msg').textContent = `Added ${r.added}, skipped ${r.duplicate} duplicate(s).`;
+  if (lastRes) render(lastRes);
   refreshCount();
 };
 $('hubUrl').onchange = () => api.storage.local.set({ hubUrl: $('hubUrl').value.trim() });
@@ -79,6 +94,7 @@ $('exportBtn').onclick = async () => {
 $('clearBtn').onclick = async () => {
   if (confirm('Remove all clips waiting in the inbox?')) { await api.runtime.sendMessage({ cmd: 'clear' }); refreshCount(); }
 };
+$('showSaved').onchange = () => lastRes && render(lastRes);
 $('allBtn').onclick = () => { visible().forEach((d) => (d.querySelector('input').checked = true)); updateCount(); };
 $('noneBtn').onclick = () => { document.querySelectorAll('#items input').forEach((c) => (c.checked = false)); updateCount(); };
 $('items').onchange = updateCount;
