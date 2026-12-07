@@ -1,0 +1,51 @@
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM } = require('jsdom');
+const X = require('../lib/extractors.js');
+
+const run = (file, url) => {
+  const dom = new JSDOM(fs.readFileSync(path.join(__dirname, 'fixtures', file), 'utf8'));
+  return X.extract(dom.window.document, url);
+};
+
+test('VOA real article: listening + "Words in This Story" vocab', () => {
+  const r = run('voa-article.html', 'https://learningenglish.voanews.com/a/x/7997203.html');
+  assert.equal(r.source, 'voa');
+  const l = r.items.find((i) => i.type === 'listening');
+  assert.match(l.url, /\.mp3$/);
+  assert.ok(l.title.length > 5);
+  const v = r.items.find((i) => i.type === 'vocabulary');
+  assert.equal(v.word, 'steep');
+  assert.match(v.meaning, /^\(n\) being or characterized/);
+  assert.match(v.example, /steep/);
+});
+
+test('Cambridge (synthetic): bilingual meaning, ipa, level-free vocab', () => {
+  const [v] = run('cambridge-synthetic.html', 'https://dictionary.cambridge.org/dictionary/english-vietnamese/resilient').items;
+  assert.equal(v.word, 'resilient');
+  assert.equal(v.meaning, '(adjective) kiên cường');
+  assert.equal(v.ipa, '/rɪˈzɪl.i.ənt/');
+  assert.match(v.example, /more resilient/);
+});
+
+test('British Council (synthetic): grammar page', () => {
+  const [g] = run('britishcouncil-synthetic.html', 'https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-simple').items;
+  assert.equal(g.type, 'grammar');
+  assert.equal(g.category, 'A1-A2');
+});
+
+test('TalkEnglish (synthetic): phrases note + audio', () => {
+  const items = run('talkenglish-synthetic.html', 'https://www.talkenglish.com/lessons/greetings.aspx').items;
+  assert.match(items[0].content, /Nice to meet you\./);
+  assert.ok(!/short/.test(items[0].content));
+  assert.equal(items[1].url, 'https://www.talkenglish.com/audio/greetings.mp3');
+});
+
+test('clipId is stable; unsupported host yields nothing', () => {
+  const a = run('cambridge-synthetic.html', 'https://dictionary.cambridge.org/dictionary/english/resilient').items[0];
+  const b = run('cambridge-synthetic.html', 'https://dictionary.cambridge.org/dictionary/english/resilient').items[0];
+  assert.equal(a.clipId, b.clipId);
+  assert.equal(run('cambridge-synthetic.html', 'https://example.com/').items.length, 0);
+});

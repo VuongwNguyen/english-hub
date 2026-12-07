@@ -1,0 +1,37 @@
+{
+  "manifest_version": 2,
+  "name": "My English Journey Collector",
+  "version": "1.0.0",
+  "description": "Clip vocabulary, grammar, listening and notes from VOA Learning English, British Council, Cambridge Dictionary, Engame and TalkEnglish into your My English Journey hub.",
+  "browser_specific_settings": { "gecko": { "id": "collector@my-english-journey.local", "strict_min_version": "140.0", "data_collection_permissions": { "required": ["none"] } } },
+  "permissions": [
+    "storage", "activeTab", "contextMenus", "tabs",
+    "https://dictionary.cambridge.org/*",
+    "https://learningenglish.voanews.com/*",
+    "https://*.britishcouncil.org/*",
+    "https://*.engame.com/*",
+    "https://*.engame.vn/*",
+    "https://www.talkenglish.com/*"
+  ],
+  "background": { "scripts": ["background.js"], "persistent": false },
+  "browser_action": { "default_title": "My English Journey", "default_popup": "popup/popup.html" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://dictionary.cambridge.org/*",
+        "https://learningenglish.voanews.com/*",
+        "https://*.britishcouncil.org/*",
+        "https://*.engame.com/*",
+        "https://*.engame.vn/*",
+        "https://www.talkenglish.com/*"
+      ],
+      "js": ["lib/extractors.js", "content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://localhost/*", "http://127.0.0.1/*", "file:///*my_english_journey*"],
+      "js": ["bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

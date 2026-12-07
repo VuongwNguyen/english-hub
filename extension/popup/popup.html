@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><b>My English Journey</b><span id="inboxCount" class="pill">0 in inbox</span></header>
+<section id="page"><div id="status" class="muted">Reading page…</div><div id="items"></div>
+<div class="row"><button id="saveBtn" class="primary" hidden>Save selected to inbox</button></div></section>
+<hr>
+<section>
+<label class="muted" for="hubUrl">Hub URL (open once, then clips sync automatically)</label>
+<input id="hubUrl" placeholder="http://localhost:8080/my_english_journey.html">
+<div class="row"><button id="openHub">Open hub &amp; sync</button><button id="exportBtn">Download JSON</button><button id="clearBtn" class="danger">Clear</button></div>
+<div id="msg" class="muted"></div>
+</section>
+<script src="popup.js"></script></body></html>
