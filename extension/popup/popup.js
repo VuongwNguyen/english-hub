@@ -14,12 +14,12 @@ function render(res) {
     $('status').textContent = `${res.sourceLabel}: nothing extractable on this page. Select text and right-click → "Save selection".`;
     return;
   }
-  $('status').textContent = `${res.sourceLabel} · ${found.length} item(s) found`;
+  $('status').textContent = `${res.sourceLabel} · ${found.length} item(s) found` + (found.length > 15 ? ' — pick the ones you want' : '');
   $('items').innerHTML = '';
   found.forEach((it, i) => {
     const d = document.createElement('label');
     d.className = 'item';
-    const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked: true, value: i });
+    const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked: found.length <= 15, value: i });
     const box = document.createElement('div');
     const tag = Object.assign(document.createElement('span'), { className: 'tag', textContent: it.type });
     const h = document.createElement('b');
@@ -31,7 +31,16 @@ function render(res) {
     $('items').append(d);
   });
   $('saveBtn').hidden = false;
+  $('tools').hidden = false;
+  updateCount();
 }
+
+function updateCount() {
+  const n = document.querySelectorAll('#items input:checked').length;
+  $('saveBtn').textContent = n ? `Save ${n} selected to inbox` : 'Tick items to save';
+  $('saveBtn').disabled = !n;
+}
+const visible = () => [...document.querySelectorAll('#items .item')].filter((d) => d.style.display !== 'none');
 
 async function init() {
   await refreshCount();
@@ -68,5 +77,12 @@ $('exportBtn').onclick = async () => {
 };
 $('clearBtn').onclick = async () => {
   if (confirm('Remove all clips waiting in the inbox?')) { await api.runtime.sendMessage({ cmd: 'clear' }); refreshCount(); }
+};
+$('allBtn').onclick = () => { visible().forEach((d) => (d.querySelector('input').checked = true)); updateCount(); };
+$('noneBtn').onclick = () => { document.querySelectorAll('#items input').forEach((c) => (c.checked = false)); updateCount(); };
+$('items').onchange = updateCount;
+$('filter').oninput = () => {
+  const t = $('filter').value.toLowerCase();
+  document.querySelectorAll('#items .item').forEach((d) => (d.style.display = d.textContent.toLowerCase().includes(t) ? '' : 'none'));
 };
 init();
