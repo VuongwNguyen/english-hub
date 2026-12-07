@@ -43,6 +43,24 @@ test('TalkEnglish (synthetic): phrases note + audio', () => {
   assert.equal(items[1].url, 'https://www.talkenglish.com/audio/greetings.mp3');
 });
 
+test('Engame real page: vocabulary table with Vietnamese meanings', () => {
+  const r = run('engame-vocabulary-a1.html', 'https://engame.io.vn/vi/learn/english/vocabulary-a1/');
+  assert.equal(r.source, 'engame');
+  assert.ok(r.items.length >= 50);
+  const hello = r.items.find((i) => i.word === 'hello');
+  assert.equal(hello.meaning, 'xin chào');
+  assert.equal(hello.ipa, '/həˈloʊ/');
+  assert.equal(hello.example, 'Hello! How are you?');
+});
+
+test('Engame real page: grammar (tenses)', () => {
+  const [g] = run('engame-present-simple.html', 'https://engame.io.vn/vi/learn/english/tenses/present-simple/').items;
+  assert.equal(g.type, 'grammar');
+  assert.match(g.title, /Hiện Tại Đơn/);
+  assert.match(g.rule, /S \+ V/);
+  assert.match(g.example, /→/);
+});
+
 test('clipId is stable; unsupported host yields nothing', () => {
   const a = run('cambridge-synthetic.html', 'https://dictionary.cambridge.org/dictionary/english/resilient').items[0];
   const b = run('cambridge-synthetic.html', 'https://dictionary.cambridge.org/dictionary/english/resilient').items[0];

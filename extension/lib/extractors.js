@@ -42,7 +42,7 @@
     if (h.endsWith('dictionary.cambridge.org')) return 'cambridge';
     if (h.endsWith('voanews.com')) return 'voa';
     if (h.endsWith('britishcouncil.org')) return 'britishcouncil';
-    if (h.includes('engame')) return 'engame';
+    if (h.endsWith('engame.io.vn')) return 'engame';
     if (h.endsWith('talkenglish.com')) return 'talkenglish';
     return null;
   }
@@ -221,8 +221,52 @@
     return { pageType: 'lesson', items };
   }
 
-  // ---------- Engame ----------
+  // ---------- Engame (engame.io.vn/vi/learn/english/...) ----------
   function engame(doc, url) {
+    const rows = qa(doc, 'table.vocab-table tbody tr');
+    if (rows.length) {
+      const items = rows
+        .map((tr) => {
+          const td = qa(tr, 'td');
+          const word = txt(q(tr, '.vocab-word')) || txt(td[0]);
+          const meaning = txt(td[2]);
+          return {
+            type: 'vocabulary',
+            word,
+            meaning,
+            ipa: txt(q(tr, '.vocab-ipa')),
+            example: txt(td[3]),
+            topic: 'Other',
+          };
+        })
+        .filter((i) => i.word && i.meaning);
+      return { pageType: 'vocabulary-list', items };
+    }
+    const title = txt(q(doc, 'h1')) || meta(doc, 'og:title');
+    const quick = txt(q(doc, '.answer-box p'));
+    const hasFormula = qa(doc, 'table.formula-table').length > 0;
+    if (/\/learn\/english\/(tenses|grammar)\//.test(url) || hasFormula) {
+      const intro = txt(q(doc, '.learn-section p'));
+      const examples = qa(doc, 'table.formula-table tbody tr')
+        .map((tr) => {
+          const td = qa(tr, 'td');
+          return td.length >= 3 ? `${txt(td[1])} → ${txt(td[2])}` : '';
+        })
+        .filter(Boolean)
+        .slice(0, 6);
+      return {
+        pageType: 'grammar',
+        items: [
+          {
+            type: 'grammar',
+            title,
+            rule: cut([quick, intro].filter(Boolean).join('\n'), 900),
+            example: examples.join('\n'),
+            category: /tenses/.test(url) ? 'Tenses · Engame' : 'Engame grammar',
+          },
+        ],
+      };
+    }
     return genericLesson(doc, url, 'Engame');
   }
 

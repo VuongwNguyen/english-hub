@@ -9,8 +9,7 @@
     "https://dictionary.cambridge.org/*",
     "https://learningenglish.voanews.com/*",
     "https://*.britishcouncil.org/*",
-    "https://*.engame.com/*",
-    "https://*.engame.vn/*",
+    "https://engame.io.vn/*",
     "https://www.talkenglish.com/*"
   ],
   "background": { "scripts": ["background.js"], "persistent": false },
@@ -21,8 +20,7 @@
         "https://dictionary.cambridge.org/*",
         "https://learningenglish.voanews.com/*",
         "https://*.britishcouncil.org/*",
-        "https://*.engame.com/*",
-        "https://*.engame.vn/*",
+        "https://engame.io.vn/*",
         "https://www.talkenglish.com/*"
       ],
       "js": ["lib/extractors.js", "content.js"],
